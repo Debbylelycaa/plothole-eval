@@ -28,12 +28,18 @@ preprocessing:
   restore_lines_space_gap: 4       
   min_scene_headings: 30         
   block_target_tokens: 600         
-  acts: [0.25, 0.50, 0.25]         
+  acts: [0.25, 0.50, 0.25]
+
+evaluation:
+  quote_fuzzy_threshold: 90 
+  embedding_model: BAAI/bge-small-en-v1.5
+  calibration_films: [the_village, aladdin] 
+  match_threshold: null
 
 experiment:
   name: main_grid
   strategies: [zero_shot, cot, chunking]
-  repeats: 3                
+  repeats: 1           
   # temperature tidak dipakai: reasoning model mengabaikan/menolaknya.
   # Reasoning internal = level terendah yang didukung tiap model
 
