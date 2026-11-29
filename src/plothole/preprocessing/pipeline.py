@@ -1,4 +1,4 @@
-"""Preprocessing satu film: cleaning -> segmentasi -> simpan + statistik."""
+"""Prapemrosesan satu film: membersihkan naskah, membaginya menjadi unit, lalu menyimpan hasil dan statistiknya."""
 import json
 
 from plothole.preprocessing.clean import clean_screenplay, word_count
@@ -6,6 +6,7 @@ from plothole.preprocessing.segment import build_units
 
 
 def preprocess_film(film_id: str, cfg: dict) -> dict:
+    """Menyimpan naskah bersih dan daftar unit satu film, lalu mengembalikan statistiknya."""
     pcfg = cfg["preprocessing"]
     film_dir = cfg["paths"]["processed"] / film_id
 
@@ -13,7 +14,7 @@ def preprocess_film(film_id: str, cfg: dict) -> dict:
     clean = clean_screenplay(raw, pcfg)
     if word_count(raw) != word_count(clean):
         raise ValueError(
-            f"Cleaning mengubah jumlah kata ({word_count(raw)} -> {word_count(clean)})."
+            f"Pembersihan mengubah jumlah kata ({word_count(raw)} menjadi {word_count(clean)})."
         )
 
     method, units = build_units(clean, pcfg)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plothole"
 version = "0.1.0"
-description = "Framework evaluasi LLM untuk deteksi plot hole pada naskah film"
+description = "Deteksi plot hole pada naskah film menggunakan large language models berbasis long-context window"
 authors = [{ name = "Debby Lelyca Rohdearni Damanik" }]
 requires-python = ">=3.10"
 dependencies = [
@@ -16,11 +16,8 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "lxml>=5.0",
     "tiktoken>=0.7",
-    "streamlit>=1.35",
     "openai>=1.40",
     "rapidfuzz>=3.0",
-    "sentence-transformers>=3.0",
-    "scipy>=1.11",
 ]
 
 [project.optional-dependencies]

@@ -1,17 +1,17 @@
 """
-Memotong naskah menjadi unit (scene atau blok) dan memberi label posisi & babak.
+Membagi naskah menjadi unit (adegan atau blok) dan memberi label posisi serta babak.
 
-- Naskah dengan cukup scene heading -> dipotong per scene.
-- Naskah tanpa heading (transkrip, format khusus) -> dipotong per blok ~N token
-  di batas paragraf.
-Setiap potongan adalah irisan persis dari teks: "".join(potongan) == teks.
+Naskah yang memiliki cukup banyak judul adegan dibagi per adegan.
+Naskah tanpa judul adegan (transkrip atau format khusus) dibagi per blok berukuran sekitar N token
+pada batas paragraf.
+Setiap unit adalah potongan persis dari teks, sehingga gabungan semua unit sama dengan teks aslinya.
 """
 import re
 
 from plothole.preprocessing.tokens import count_tokens
 
-# Heading scene: opsional nomor scene di depan ("12", "12A"), lalu INT/EXT dan variannya.
-# Contoh yang cocok: "INT. RUMAH", "EXT RUMAH", "12 INT. RUMAH", "INT./EXT. MOBIL", "I/E MOBIL"
+# Judul adegan: nomor adegan opsional di depan ("12", "12A"), diikuti INT, EXT, atau variannya.
+# Contoh yang dikenali: "INT. RUMAH", "EXT RUMAH", "12 INT. RUMAH", "INT./EXT. MOBIL", "I/E MOBIL".
 HEADING = re.compile(
     r"^(?:\d+[A-Z]?\s+)?(?:INT\.?\s?/\s?EXT|EXT\.?\s?/\s?INT|I/E|INT|EXT)\b[.\s]",
     re.MULTILINE,
@@ -19,15 +19,18 @@ HEADING = re.compile(
 
 
 def split_by_headings(text: str) -> list[str]:
+    """Membagi naskah tepat di setiap judul adegan."""
     starts = [m.start() for m in HEADING.finditer(text)]
     if not starts or starts[0] != 0:
-        starts = [0] + starts  # bagian pembuka (judul, FADE IN) jadi unit pertama
+        # Bagian sebelum adegan pertama (judul, FADE IN) dijadikan unit pertama.
+        starts = [0] + starts
     bounds = starts + [len(text)]
     return [text[a:b] for a, b in zip(bounds, bounds[1:]) if text[a:b].strip()]
 
 
 def split_into_blocks(text: str, target_tokens: int, encoding: str) -> list[str]:
-    # (?<=\n\n) = potong tepat SETELAH baris kosong, tanpa membuang karakter apa pun
+    """Membagi naskah menjadi blok berukuran sekitar target_tokens pada batas paragraf."""
+    # Pola (?<=\n\n) memotong tepat setelah baris kosong tanpa membuang karakter apa pun.
     paragraphs = re.split(r"(?<=\n\n)", text)
     blocks, current, current_tokens = [], "", 0
     for p in paragraphs:
@@ -43,6 +46,7 @@ def split_into_blocks(text: str, target_tokens: int, encoding: str) -> list[str]
 
 
 def assign_act(rel_position: float, proportions: list[float]) -> int:
+    """Menentukan babak sebuah unit berdasarkan posisi relatifnya di dalam naskah."""
     cumulative = 0.0
     for act, share in enumerate(proportions, start=1):
         cumulative += share
@@ -52,6 +56,7 @@ def assign_act(rel_position: float, proportions: list[float]) -> int:
 
 
 def build_units(text: str, pcfg: dict) -> tuple[str, list[dict]]:
+    """Membagi naskah menjadi unit dan mencatat posisi karakter, posisi token, posisi relatif, serta babaknya."""
     enc = pcfg["tokenizer"]
     if len(HEADING.findall(text)) >= pcfg["min_scene_headings"]:
         method, pieces = "scene", split_by_headings(text)
@@ -72,6 +77,7 @@ def build_units(text: str, pcfg: dict) -> tuple[str, list[dict]]:
         char_pos += len(piece)
         tok_pos += n_tok
 
+    # Posisi relatif diukur dari titik tengah unit, dengan nilai 0 sampai 1 terhadap seluruh naskah.
     for u in units:
         mid = (u["start_token"] + u["token_count"] / 2) / tok_pos
         u["rel_position"] = round(mid, 4)

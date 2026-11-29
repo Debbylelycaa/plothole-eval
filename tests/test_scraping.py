@@ -1,3 +1,4 @@
+"""Tes untuk pengambilan naskah, daftar klaim, checksum, dan cache halaman."""
 import pytest
 
 from plothole.scraping.checksums import sha256_text
@@ -19,8 +20,10 @@ def test_parse_plot_holes():
     entries = parse_plot_holes(MPH_HTML, "film_x")
     assert [e["gt_id"] for e in entries] == ["film_x_gt01", "film_x_gt02"]
     assert entries[1]["category"] == "Minor Plot Hole"
-    assert "muncul lagi" in entries[0]["description"]   # paragraf lanjutan ikut
-    assert "Pengantar" not in entries[0]["description"]  # teks sebelum entri pertama diabaikan
+    # Paragraf lanjutan ikut masuk ke klaim yang sama.
+    assert "muncul lagi" in entries[0]["description"]
+    # Teks sebelum klaim pertama diabaikan.
+    assert "Pengantar" not in entries[0]["description"]  
 
 
 def test_extract_screenplay_ambil_pre_terpanjang():
@@ -32,7 +35,8 @@ def test_extract_screenplay_tanpa_pre_pakai_scrtext():
     html = f'<table><tr><td class="scrtext">{NASKAH}<table><tr><td>Writers: X</td></tr></table></td></tr></table>'
     text = extract_screenplay(html)
     assert "INT. RUMAH" in text
-    assert "Writers" not in text  # tabel info dibuang
+    # Tabel informasi penulis dibuang.
+    assert "Writers" not in text 
 
 
 def test_extract_screenplay_kosong_gagal():
@@ -46,10 +50,10 @@ def test_hash_deterministik():
 
 
 def test_cache_akhir_baris_diseragamkan(tmp_path):
-    # tmp_path = folder sementara yang dibuat pytest, otomatis dihapus
+    # tmp_path adalah folder sementara dari pytest yang dihapus otomatis setelah tes.
     cache = tmp_path / "halaman.html"
     cache.write_bytes(b"baris1\r\nbaris2\rbaris3\n")
-    # cache sudah ada, jadi tidak ada download; scfg tidak dipakai
+    # File cache sudah ada sehingga tidak ada unduhan, dan konfigurasi scraping tidak dipakai.
     assert fetch_cached("http://tidak-dipakai", cache, {}) == "baris1\nbaris2\nbaris3\n"
     
 def test_plot_contrivance_jadi_entri_sendiri():

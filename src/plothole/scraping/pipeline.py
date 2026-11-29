@@ -1,4 +1,4 @@
-"""Scraping satu film: naskah IMSDb + GT movieplotholes (via Wayback)."""
+"""Mengunduh naskah IMSDb dan daftar klaim movieplotholes.com (melalui Wayback Machine) untuk satu film."""
 import json
 
 from plothole.scraping.checksums import sha256_text
@@ -9,6 +9,7 @@ from plothole.scraping.wayback import raw_snapshot_url
 
 
 def scrape_film(row, cfg: dict) -> dict:
+    """Menyimpan naskah mentah dan daftar klaim satu film, lalu mengembalikan ringkasan dan hash-nya."""
     fid, scfg = row["film_id"], cfg["scraping"]
     raw_dir = cfg["paths"]["raw"]
     out_dir = cfg["paths"]["processed"] / fid

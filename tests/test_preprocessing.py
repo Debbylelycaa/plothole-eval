@@ -1,3 +1,4 @@
+"""Tes untuk pembersihan naskah dan pembagian naskah menjadi unit."""
 from plothole.preprocessing.clean import clean_screenplay, restore_line_breaks, word_count
 from plothole.preprocessing.segment import assign_act, build_units, split_by_headings
 
@@ -19,8 +20,7 @@ NASKAH = (
 )
 
 
-# ---------- cleaning ----------
-
+# Pembersihan naskah
 def test_cleaning_tidak_mengubah_kata():
     raw = "      INT. RUMAH  -  MALAM\n\n\n\n\t  BUDI\n      Halo   semua.\xa0Apa kabar?  \n"
     clean = clean_screenplay(raw, PCFG)
@@ -32,7 +32,8 @@ def test_restore_line_breaks_untuk_naskah_satu_baris():
     satu_baris = "FADE IN:        INT. KAMAR - PAGI        Jam berbunyi.  Budi bangun." * 20
     hasil = restore_line_breaks(satu_baris, 500, 4)
     assert "\nINT. KAMAR - PAGI\n" in hasil
-    assert "Jam berbunyi.  Budi bangun." in hasil  # 2 spasi biasa tidak dianggap batas baris
+    # Dua spasi biasa tidak dianggap sebagai batas baris.
+    assert "Jam berbunyi.  Budi bangun." in hasil
 
 
 def test_restore_line_breaks_naskah_normal_tidak_diubah():
@@ -40,17 +41,16 @@ def test_restore_line_breaks_naskah_normal_tidak_diubah():
     assert restore_line_breaks(normal, 500, 4) == normal
 
 
-# ---------- segmentasi ----------
-
+# Pembagian naskah menjadi unit
 def test_heading_berbagai_format_terdeteksi():
     pieces = split_by_headings(NASKAH)
     headings = [p.split("\n", 1)[0] for p in pieces]
     assert headings == [
-        "JUDUL FILM",                # pembuka ikut jadi unit
+        "JUDUL FILM",                # Bagian pembuka ikut menjadi unit.
         "INT. RUMAH - MALAM",
-        "12 EXT. JALAN - PAGI",      # bernomor
-        "INT./EXT. MOBIL - SIANG",   # gabungan
-        "EXT TAMAN - SORE",          # tanpa titik
+        "12 EXT. JALAN - PAGI",      # Judul adegan bernomor.
+        "INT./EXT. MOBIL - SIANG",   # Format gabungan INT./EXT.
+        "EXT TAMAN - SORE",          # Tanpa titik setelah EXT.
     ]
 
 
