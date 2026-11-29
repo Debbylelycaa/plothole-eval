@@ -1,0 +1,18 @@
+<definitions>
+A plot hole is an inconsistency within the story: two things established by the screenplay contradict each other, and the screenplay gives no explanation that resolves it.
+- Continuity error: an event or statement that contradicts facts previously established by the story, including time, sequence of events, and location.
+- Out-of-character behavior: a character's action that contradicts the motivation, traits, or knowledge previously established for that character.
+The following are NOT plot holes: real-world realism complaints (as long as the story's own rules are not broken); things already explained in the screenplay, including implicitly; things resolved by a twist or an intentionally unreliable narrator; suggestions of alternative plot choices; production issues; events that appear only in the film but not in the screenplay.
+</definitions>
+
+<rubric>
+5 = Clear plot hole: explicit contradiction in the screenplay, no explanation at all.
+4 = Likely plot hole: strong contradiction; a possible explanation exists but is weak and not supported by the screenplay.
+3 = Uncertain: could be read either way; the screenplay does not give enough evidence to decide.
+2 = Likely not a plot hole: the screenplay gives an explanation, even if implicit, or the claim is closer to a realism complaint.
+1 = Not a plot hole: clearly explained in the screenplay, or falls under the "NOT plot holes" list.
+</rubric>
+
+<claim type="{category}">
+{claim}
+</claim>

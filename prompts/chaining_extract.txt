@@ -1,0 +1,12 @@
+The screenplay below is divided into numbered units, each marked [UNIT n].
+
+<screenplay>
+{screenplay}
+</screenplay>
+
+<claim type="{category}">
+{claim}
+</claim>
+
+Find quotes from the screenplay that are relevant to this claim: passages that establish the facts or character traits involved, passages where the alleged contradiction happens, and any passage that might explain it. Copy them exactly. Put each quote inside <quote unit="n"></quote> tags, where n is the number of the unit the quote comes from.
+If there are no relevant quotes, write "No relevant quotes found."

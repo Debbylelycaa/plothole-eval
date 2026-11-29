@@ -1,16 +1,19 @@
-"""Mengubah respons mentah model menjadi daftar prediksi terstruktur."""
+"""Mengubah respons mentah model menjadi data terstruktur: skor penilaian dan kutipan naskah."""
 import json
 import re
 
 FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S)
+# Kutipan tahap 1 prompt chaining berbentuk <quote unit="n">teks</quote>; atribut unit boleh tidak ada.
+QUOTE = re.compile(r'<quote(?:\s+unit\s*=\s*"?(\d+)"?)?\s*>(.*?)</quote>', re.S | re.I)
 
 
 def extract_json(content: str | None) -> tuple[dict | None, str]:
     """
-    Mengembalikan (objek JSON, status format):
-    'clean'     = respons adalah JSON murni
-    'extracted' = JSON terbungkus teks lain (mis. ```json ... ```), berhasil diambil
-    'broken'    = tidak ada JSON yang bisa dibaca
+    Mengambil objek JSON dari jawaban model beserta status formatnya.
+
+    Status 'clean' berarti jawaban berupa JSON murni.
+    Status 'extracted' berarti JSON terbungkus teks lain (misalnya blok ```json) dan berhasil diambil.
+    Status 'broken' berarti tidak ada JSON yang dapat dibaca.
     """
     if not content:
         return None, "broken"
@@ -32,7 +35,7 @@ def extract_json(content: str | None) -> tuple[dict | None, str]:
 
 
 def to_unit(value, n_units: int) -> int | None:
-    """Nomor unit valid (1..n_units) atau None. Nilai aneh (teks, di luar rentang) -> None."""
+    """Mengembalikan nomor unit jika berada di rentang 1 sampai n_units; selain itu None."""
     try:
         unit = int(value)
     except (TypeError, ValueError):
@@ -40,16 +43,26 @@ def to_unit(value, n_units: int) -> int | None:
     return unit if 1 <= unit <= n_units else None
 
 
-def parse_predictions(obj, n_units: int) -> list[dict]:
-    items = obj.get("plot_holes", []) if isinstance(obj, dict) else []
-    predictions = []
-    for item in items:
-        if not isinstance(item, dict) or not str(item.get("description", "")).strip():
-            continue  # entri tanpa deskripsi diabaikan
-        predictions.append({
-            "description": str(item["description"]).strip(),
-            "setup_unit": to_unit(item.get("setup_unit"), n_units),
-            "violation_unit": to_unit(item.get("violation_unit"), n_units),
-            "evidence_quote": str(item.get("evidence_quote") or "").strip(),
-        })
-    return predictions
+def parse_score(obj) -> int | None:
+    """Mengambil skor bilangan bulat 1-5 dari objek JSON; mengembalikan None jika skor tidak valid."""
+    if not isinstance(obj, dict):
+        return None
+    value = obj.get("score")
+    # Nilai boolean dan pecahan (misalnya 2.5) tidak diterima sebagai skor.
+    if isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not number.is_integer() or not 1 <= number <= 5:
+        return None
+    return int(number)
+
+
+def parse_quotes(content: str | None, n_units: int) -> list[dict]:
+    """Mengambil semua kutipan beserta nomor unitnya dari jawaban tahap 1 prompt chaining."""
+    if not content:
+        return []
+    return [{"unit": to_unit(unit, n_units), "quote": text.strip()}
+            for unit, text in QUOTE.findall(content) if text.strip()]

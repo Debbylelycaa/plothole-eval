@@ -1,7 +1,7 @@
 # Konfigurasi utama eksperimen.
-# Kode TIDAK boleh menyimpan parameter sendiri; semua dibaca dari sini.
+# Semua parameter dibaca dari file ini agar tidak ada nilai yang ditulis langsung di dalam kode.
 
-paths:            
+paths:
   manifest: data/manifest
   raw: data/raw
   processed: data/processed
@@ -10,57 +10,64 @@ paths:
   prompts: prompts
 
 dataset:
-  films_csv: films.csv              
-  annotations_csv: gt_annotations.csv
-  gt_mode: raw                      # raw = semua GT; curated = hanya include == yes
-  min_gt_per_film: 1 
-  
+  films_csv: films.csv
+  # Daftar klaim beserta jenis plot hole hasil pelabelan peneliti.
+  claims_csv: claim_labels.csv
+  # Daftar item penilaian dan item latihan beserta kodenya (L01, P01, ...), sama dengan kode di formulir anotator.
+  items_csv: items.csv
+
 scraping:
   user_agent: "plothole-eval/0.1 (riset tugas akhir)"
-  delay_seconds: 2          # jeda antar-request
+  # Jeda antarpermintaan agar tidak membebani server sumber data.
+  delay_seconds: 2
   timeout_seconds: 30
   max_retries: 3
-  wayback_target: "20240101"   # cari snapshot terdekat ke tanggal ini
+  # Snapshot Wayback yang dipilih adalah yang paling dekat dengan tanggal ini.
+  wayback_target: "20240101"
 
 preprocessing:
-  tokenizer: o200k_base            # tokenizer referensi untuk estimasi
-  restore_lines_if_avg_line_over: 500   
-  restore_lines_space_gap: 4       
-  min_scene_headings: 30         
-  block_target_tokens: 600         
+  # Tokenizer acuan untuk menghitung jumlah token naskah.
+  tokenizer: o200k_base
+  # Pemulihan baris untuk naskah yang baris-barisnya tergabung saat diunduh.
+  restore_lines_if_avg_line_over: 500
+  restore_lines_space_gap: 4
+  # Jumlah minimum judul adegan agar naskah dibagi per adegan; jika kurang, naskah dibagi per blok.
+  min_scene_headings: 30
+  block_target_tokens: 600
+  # Proporsi tiga babak (awal, tengah, akhir) untuk menentukan babak setiap unit.
   acts: [0.25, 0.50, 0.25]
 
 evaluation:
-  quote_fuzzy_threshold: 90 
-  embedding_model: BAAI/bge-small-en-v1.5
-  calibration_films: [the_village, aladdin] 
-  match_threshold: null
+  # Batas kemiripan (0-100) agar kutipan model dianggap ada di naskah walaupun tidak persis sama.
+  quote_fuzzy_threshold: 90
 
 experiment:
   name: main_grid
-  strategies: [zero_shot, cot, chunking]
-  repeats: 1           
-  # temperature tidak dipakai: reasoning model mengabaikan/menolaknya.
-  # Reasoning internal = level terendah yang didukung tiap model
+  strategies: [zero_shot, role_based, cot, prompt_chaining]
+  repeats: 1
+  # Parameter temperature tidak dipakai karena model penalaran mengabaikan atau menolaknya.
+  # Penalaran internal setiap model diatur ke tingkat terendah yang tersedia.
 
 models:
   - name: gemini
     model_id: gemini-4-argon
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     api_key_env: GEMINI_API_KEY
-    # Output sudah termasuk thinking tokens.
+    # Harga output sudah mencakup token penalaran (thinking).
     price_per_mtok: {input: 2.00, output: 10.00}
     params:
-      reasoning_effort: low          # terendah; Gemini 4 tidak bisa mematikan reasoning
+      # Penalaran internal dinonaktifkan.
+      reasoning_effort: none
       max_tokens: 16000
 
   - name: gpt
-    model_id: gpt-6.1-sol            
-    base_url: null                  
+    model_id: gpt-6.1-sol
+    base_url: null
     api_key_env: OPENAI_API_KEY
     price_per_mtok: {input: 2.00, output: 10.00}
     params:
-      reasoning_effort: low     
+      # Tingkat terendah; penalaran internal model ini tidak dapat dinonaktifkan.
+      reasoning_effort: low
       max_completion_tokens: 16000
 
   - name: deepseek
@@ -70,5 +77,6 @@ models:
     price_per_mtok: {input: 0.30, output: 1.20}
     params:
       max_tokens: 8000
+      # Penalaran internal dinonaktifkan.
       extra_body:
         thinking: {type: disabled}

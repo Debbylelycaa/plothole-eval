@@ -1,0 +1,10 @@
+<quotes>
+{quotes}
+</quotes>
+
+{criteria}
+
+Rate how valid the claim above is as a plot hole of the stated type, based only on the quotes, using the rubric.
+
+Respond only in JSON:
+{"score": <1-5>, "reason": "<one or two sentences referring to the quotes>"}
