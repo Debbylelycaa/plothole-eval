@@ -1,0 +1,81 @@
+﻿gt_id,film_id,ph_category,usable,unusable_reason,notes
+armageddon_gt01,armageddon,impossible,ya,,Klaim fisika soal pecahan asteroid. Naskah menyebut rencananya membelah jadi dua agar meleset dari Bumi.
+armageddon_gt02,armageddon,impossible,ya,,Klaim soal jarak dan waktu menurut astronomi. Naskah konsisten menetapkan ETA 18 hari dan batas waktu misi.
+armageddon_gt03,armageddon,out_of_character,ya,,"Mempertanyakan keputusan NASA. Naskah memberi alasan: mengebor adalah keahlian yang tidak bisa dipelajari dari buku, dan Harry menawarkan diri."
+armageddon_gt04,armageddon,continuity,tidak,tidak_ada_di_naskah,"Soal pencahayaan di film. Naskah tidak menetapkan siang hari, bahkan adegan piramida bercahaya api."
+armageddon_gt05,armageddon,out_of_character,tidak,tidak_ada_di_naskah,"Adegan senapan hanya ada di film. Di naskah, Harry memukul bola golf."
+armageddon_gt06,armageddon,continuity,tidak,tidak_ada_di_naskah,"Pemecatan A.J. dan pengejaran tim ke berbagai negara hanya ada di film. Di naskah, tim langsung diantar ke NASA dengan limusin."
+gravity_gt01,gravity,impossible,ya,,Klaim mekanika orbit. Naskah menetapkan 90 menit lewat dialog Matt dan konsisten dengan itu.
+gravity_gt02,gravity,impossible,ya,,Klaim batas penglihatan manusia dan kecepatan puing. Naskah konsisten menggambarkan puing bisa dilihat
+gravity_gt03,gravity,impossible,ya,,Klaim batas fisiologis menahan napas. Adegan persisnya tidak ditemukan. Naskah menggambarkan Ryan kekurangan oksigen dan hampir pingsan.
+gravity_gt04,gravity,factual,ya,,Klaim pengetahuan dunia nyata soal ketinggian satelit. Naskah tidak menetapkan ketinggian satelit dan menjelaskan puing naik ke ketinggian astronaut.
+sherlock_holmes_gt01,sherlock_holmes,out_of_character,tidak,tidak_ada_di_naskah,"Adegan anggur bius dari botol tersegel hanya ada di film. Di naskah, Irene menawarkan anggur, lalu adegannya berlanjut ke pistol, ciuman, dan borgol."
+sherlock_holmes_gt02,sherlock_holmes,out_of_character,ya,,"Mempertanyakan Watson sebagai dokter yang hanya mengecek nadi. Naskah: Watson bilang ""He had no pulse""; di akhir dijelaskan harness membuat leher Blackwood utuh. Mengapa nadinya tidak teraba tidak dijelaskan eksplisit."
+sherlock_holmes_gt03,sherlock_holmes,out_of_character,ya,,"Mempertanyakan kecerobohan Coward. Di naskah ia hanya berbalik ""for a moment"", bukan 15 detik menatap dinding. Holmes kabur memanfaatkan asap dan jendela yang dibuka Coward sendiri."
+sherlock_holmes_gt04,sherlock_holmes,out_of_character,ya,,"Mempertanyakan mengapa Coward tidak menembak ke arah suara. Di naskah Coward bersenjata, mencari Holmes, dan menembak begitu melihatnya. Efek suara dari segala arah hanya ada di film."
+sherlock_holmes_gt05,sherlock_holmes,out_of_character,ya,,"Mempertanyakan rencana Blackwood yang tampak bergantung pada cuaca. Naskah: ""hujan"" buatan dan berhenti tepat di belakang Standish; pemicunya peluru yang dimodifikasi di pistol Standish."
+fantastic_beasts_the_crimes_of_grindelwald_gt01,fantastic_beasts_the_crimes_of_grindelwald,continuity,tidak,tidak_ada_di_naskah,"Di naskah, Travers dan para Auror masuk lewat pintu, tidak ber-apparate. Aturan anti-apparate berasal dari buku, tidak ditetapkan di naskah ini."
+saw_gt01,saw,impossible,ya,,"Klaim batas fisiologis orang sakit kanker berbaring diam sekitar 1,5 jam. Kanker disebut di unit 14 dan 64. Naskah tidak menetapkan fakta yang bertentangan."
+saw_gt02,saw,impossible,ya,,"Klaim fisika listrik: isolasi keramik dan arus lewat lantai. Naskah tidak menetapkan lantai basah, hanya genangan darah. Tidak ada aturan cerita yang dilanggar."
+saw_gt03,saw,factual,ya,,"Klaim hukum pidana AS di dunia nyata (felony murder). Ucapan ""technically speaking, he's not really a murderer"" tidak bertentangan dengan fakta lain di naskah."
+saw_gt04,saw,out_of_character,ya,,"Mempertanyakan mengapa dua tokoh, termasuk seorang dokter, tidak terpikir memotong pipa. Pipa disebut berkali-kali di naskah; tidak ada penjelasan mengapa tidak dipotong."
+saw_gt05,saw,factual,ya,,Klaim regulasi telekomunikasi AS. Naskah menetapkan ponsel hanya bisa menerima panggilan dan konsisten dengan itu.
+saw_gt06,saw,out_of_character,ya,,Mempertanyakan rencana Jigsaw yang teliti tetapi mengandalkan kaset tidak rusak. Di cerita kaset tidak rusak.
+saw_gt07,saw,factual,ya,,Klaim teknis soal nada sambung ponsel. Naskah menyebut nada sambung terdengar dan tidak bertentangan dengan fakta cerita lain.
+saw_gt08,saw,factual,ya,,Klaim kebiasaan dunia nyata bahwa orang kaya punya lebih dari satu mobil. Naskah tidak menetapkan jumlah mobil mereka.
+collateral_gt01,collateral,out_of_character,ya,,Mempertanyakan pembunuh profesional yang membawa saksi. Naskah memberi alasan lewat dialog Fanning soal kasus sopir taksi di Oakland: sopir taksi dijadikan kambing hitam.
+collateral_gt02,collateral,out_of_character,ya,,"Mempertanyakan Vincent yang membawa Max masuk ke kelab. Adegan ada di naskah, Fanning menarik Max. Alasan Vincent membawa Max tidak dijelaskan eksplisit."
+collateral_gt03,collateral,out_of_character,ya,,"Mempertanyakan Vincent yang memutus listrik. Di naskah ia memutus kabel listrik dan jalur telepon lantai 16 dengan kapak, setelah Max menelepon Annie untuk memperingatkannya."
+collateral_gt04,collateral,out_of_character,ya,,"Mempertanyakan pembunuh profesional yang lengah. Di naskah Max menembak telinga Vincent, bukan wajah, jadi Vincent selamat secara wajar."
+collateral_gt05,collateral,out_of_character,ya,,Mempertanyakan pembunuh profesional yang kalah dari sopir taksi. Adegan kereta ada di naskah. Vincent sudah terluka sebelumnya.
+collateral_gt06,collateral,out_of_character,ya,,"Mempertanyakan reaksi orang yang ponselnya direbut. Di naskah ia mengejar dan memaki Max, lalu Max mengacungkan pistol. Kendalanya sinyal, bukan baterai."
+collateral_gt07,collateral,out_of_character,ya,,Mempertanyakan Max yang tidak segera menghentikan Vincent. Di naskah Max berada di bawah ancaman senjata sejak mayat jatuh ke taksinya.
+collateral_gt08,collateral,out_of_character,ya,,"Mempertanyakan polisi yang meninggalkan pemeriksaan. Di naskah mereka hampir membuka bagasi berisi mayat, lalu radio melaporkan penembakan dan mereka pergi merespons."
+cars_2_gt01,cars_2,factual,ya,,Klaim kebiasaan dunia nyata bahwa kapal modern punya sonar. Naskah tidak menetapkan keberadaan sonar.
+cars_2_gt02,cars_2,out_of_character,ya,,"Mempertanyakan Holley yang tidak memakai kemampuan terbangnya. Di naskah ia mengeluarkan sayap di beberapa adegan, tidak hanya di kejar-kejaran terakhir."
+cars_2_gt03,cars_2,continuity,tidak,tidak_ada_di_naskah,Premis Axlerod diam-diam berbahan bakar bensin tidak ada di naskah. Naskah menyebutnya sudah dikonversi ke listrik; yang terungkap adalah Allinol sebenarnya bensin. Paragraf kedua hanya ocehan.
+aladdin_gt01,aladdin,out_of_character,ya,,Mempertanyakan Jafar yang membiarkan karpet ikut. Di naskah karpet menyelinap masuk sendiri.
+aladdin_gt02,aladdin,out_of_character,ya,,"Mempertanyakan Jafar yang tidak efektif membunuh Aladdin. Di naskah ada upaya membunuh: perintah ""make sure he's never found"", diikat ke batu dan dilempar ke laut."
+aladdin_gt03,aladdin,out_of_character,ya,,Mempertanyakan Jafar yang tidak memakai tongkat untuk semua tujuannya. Di naskah tongkat dipakai menghipnotis Sultan; batas kekuatan tongkat tidak dijelaskan.
+aladdin_gt04,aladdin,continuity,ya,,"Mempertanyakan cara Jin mengabulkan permintaan. Di naskah Jafar meminta ""to rule on high, as sultan""; istana diangkat ke gunung adalah pengabulan harfiah."
+aladdin_gt05,aladdin,out_of_character,ya,,"Mempertanyakan Jasmine yang lama tidak mengenali Aladdin. Di naskah (unit 36) ia langsung curiga dan bertanya, lalu Aladdin menyangkal."
+aladdin_gt06,aladdin,continuity,ya,,"Hukum ditetapkan mengikat (tenggat tiga hari membuat Sultan cemas), lalu di akhir Sultan mengubahnya dengan mudah. Naskah tidak menjelaskan mengapa tidak dilakukan sejak awal."
+aladdin_gt07,aladdin,out_of_character,ya,,"Unit 50: Jafar memanggil Jin ""Slave"" (tahu jin terikat), tapi tetap minta menjadi jin setelah dipancing Aladdin. Naskah tidak menjelaskan alasannya."
+aladdin_gt08,aladdin,continuity,ya,,"Mempertanyakan aturan permintaan Jin. Tawaran ""you're a prince again"" tidak pernah dipakai, jadi tidak ada kejadian yang bertentangan."
+aladdin_gt09,aladdin,continuity,ya,,"Mempertanyakan aturan gua. Naskah menetapkan aturannya (""one whose worth lies far within""); Gazeem ditolak, Aladdin layak karena nilai batinnya."
+aladdin_gt10,aladdin,out_of_character,ya,,Mempertanyakan Jafar yang mengganti permintaan. Di naskah alasannya dinyatakan: Jasmine menolak tunduk kepada sultan. Konsisten dengan sifat serakah Jafar.
+aladdin_gt11,aladdin,unresolved,ya,,"Berlian disebut ""necessary"" untuk alat sihir Jafar tanpa penjelasan. Tidak ada fakta yang bertentangan, hanya hal yang tidak dijelaskan."
+the_village_gt01,the_village,factual,ya,,"Klaim kelayakan dunia nyata mengisolasi wilayah di negara bagian kecil. Naskah menjelaskannya (unit 28–29): suaka keluarga Walker, pos jaga, penjaga digaji, pejabat disuap."
+the_village_gt02,the_village,factual,ya,,"Klaim kebiasaan dunia nyata bahwa hutan bisa dimasuki pengunjung. Naskah (unit 28–29) menetapkan tembok, pos jaga, patroli, dan larangan masuk."
+the_village_gt03,the_village,factual,ya,,"Klaim berdasar kondisi hutan di dunia nyata. Naskah: penduduk dilarang masuk hutan (unit 2–3), jalan hanya diketahui tetua (unit 23), kendaraan di luar tembok (unit 28)."
+the_village_gt04,the_village,factual,ya,,"Klaim aturan perlindungan anak di dunia nyata. Naskah: keberadaan desa dirahasiakan dan orang luar dilarang masuk (unit 23, 29)."
+the_village_gt05,the_village,out_of_character,ya,,"Mempertanyakan keputusan para tetua mengirim Ivy. Naskah menjawab: alasan dipilih (unit 24), petunjuk arah, tongkat, dan pengawal (unit 22–23), Ivy tidak masuk kota (unit 28–29)."
+the_village_gt06,the_village,factual,ya,,"Klaim hukum pidana dunia nyata. Naskah: kertas berisi daftar obat, bukan penjelasan keadaan (unit 23); Kevin menutupi kejadiannya (unit 29)."
+the_village_gt07,the_village,factual,ya,,Klaim lalu lintas udara di dunia nyata. Naskah menjawab (unit 29): pejabat pemerintah dibayar agar jalur pesawat tidak melintas.
+the_village_gt08,the_village,factual,ya,,"Klaim kebiasaan patroli hutan negara di dunia nyata. Naskah (unit 28–29): suaka milik keluarga Walker, penjaga digaji Walker, hanya menjaga perbatasan dan dilarang masuk."
+the_village_gt09,the_village,factual,ya,,"Klaim regulasi perizinan dunia nyata. Premis ""hutan negara"" tidak sesuai naskah: wilayahnya suaka milik keluarga Walker (unit 28–29)."
+the_usual_suspects_gt01,the_usual_suspects,out_of_character,ya,,Mempertanyakan pilihan Kint dan Kujan. Naskah: Kint bersaksi dengan kekebalan hukum dari jaksa; ceritanya sengaja dikarang (twist).
+the_usual_suspects_gt02,the_usual_suspects,out_of_character,ya,,"Mempertanyakan mengapa Kint tidak menunggu pengacara atau kabur. Naskah: ia bersaksi dengan kekebalan hukum, dan ceritanya bagian dari rencananya sendiri (twist)."
+the_usual_suspects_gt03,the_usual_suspects,out_of_character,ya,,"Mempertanyakan pengetahuan Kint soal bahasa Hungaria. Premis keliru: Kint adalah Soze (twist), jadi ia wajar mengenalinya."
+the_usual_suspects_gt04,the_usual_suspects,out_of_character,ya,,Mempertanyakan Kujan yang tidak memperhatikan papan pengumuman. Papan itu digambarkan di naskah; kegagalan Kujan adalah inti twist.
+training_day_gt01,training_day,out_of_character,ya,,"Mempertanyakan rencana para polisi korup. Naskah: surat perintah resmi (unit 42, 45) dan pengawasan van stakeout dua hari (unit 44) membuat penembakan perlu tampak sah."
+training_day_gt02,training_day,,tidak,produksi,"Soal casting/usia aktris, tidak ada di naskah."
+training_day_gt03,training_day,out_of_character,ya,,"Unit 7: Alonzo sendiri menetapkan aturan ""Never let anyone know where you're really at"". Unit 40: ia membawa trainee yang baru dikenalnya ke pertemuan dengan para pejabat korup."
+training_day_gt04,training_day,out_of_character,ya,,Mempertanyakan keputusan Alonzo kembali ke apartemen Sara. Naskah menetapkan ia berutang besar ke orang Rusia. Alasan eksplisit ia ke apartemen perlu dicek.
+training_day_gt05,training_day,factual,ya,,Klaim luas wilayah LA di dunia nyata. Naskah tidak menyebut luas kota.
+die_hard_gt01,die_hard,out_of_character,ya,,"Mempertanyakan Hans yang tidak memutus listrik sendiri. Naskah: segel tidak bisa dilumpuhkan dari lokasi (unit 99); sirkuit hanya terputus otomatis saat insiden teroris, jadi FBI dipancing (unit 101)."
+die_hard_gt02,die_hard,out_of_character,ya,,"Pertanyaannya sama dengan gt01, ditambah alasan fisika elektromagnet. Dijawab naskah di unit 99 dan 101."
+die_hard_gt03,die_hard,out_of_character,ya,,"Mempertanyakan strategi McClane. Premis keliru: yang dikirim lewat lift adalah Tony (unit 37), sedangkan detonator dibawa tim Heinrich (unit 38)."
+die_hard_gt04,die_hard,out_of_character,ya,,"Mempertanyakan McClane yang tidak kabur lewat tangga. Naskah: tangga dipakai (unit 29), McClane bertahan untuk menyelamatkan Holly (unit 37), Argyle di garasi (unit 6)."
+die_hard_gt05,die_hard,out_of_character,ya,,"Mempertanyakan mengapa tidak ada yang menghubungi luar. Naskah: jalur telepon diputus (unit 19, 71); McClane menyalakan alarm kebakaran (unit 33–35) dan memakai radio CB."
+die_hard_gt06,die_hard,factual,ya,,"Klaim kebiasaan dunia nyata soal staf gedung di malam Natal. Premis keliru: ada penjaga lobi (unit 7, 14) yang dibunuh dan seragamnya dipakai Eddie (unit 17, 35)."
+die_hard_gt07,die_hard,out_of_character,ya,,"Mempertanyakan McClane yang tidak bersembunyi. Naskah: ia bertujuan menyelamatkan Holly (unit 37) dan tetap mencoba menghubungi luar (unit 33–35, 71)."
+die_hard_gt08,die_hard,unresolved,ya,,"Spekulasi adanya orang dalam yang tidak terungkap. Naskah tidak merinci sumber informasi teroris, tetapi tidak ada kontradiksi; Hans menyebut membaca Forbes (unit 32). Takagi dibunuh karena menolak memberi kode brankas (unit 32)."
+black_panther_gt01,black_panther,continuity,ya,,Mempertanyakan kesesuaian antara gambaran negara berteknologi super dan penduduk yang tampak tradisional. Naskah menjelaskan asal teknologi dan alasan kerahasiaannya.
+black_panther_gt02,black_panther,continuity,ya,,Naskah menjelaskan duel takhta sebagai ritual (unit 41).
+black_panther_gt03,black_panther,continuity,ya,,"Naskah menjelaskan alasan perang (Killmonger mengirim senjata ke luar, T'Challa menggugat takhta) dan bahwa tombaknya berteknologi."
+black_panther_gt04,black_panther,continuity,ya,,"Elemennya ada di naskah, dan yang keliru hanya premisnya: Shuri memimpin lab di Wakanda, dan hanya Killmonger yang kuliah di AS."
+black_panther_gt05,black_panther,factual,ya,,"Klaim ini bersandar pada pengetahuan di luar naskah, yaitu film Marvel lain."
+black_panther_gt06,black_panther,unresolved,ya,,"Klaim ini meminta penjelasan, bukan menunjuk pertentangan, dan naskah justru menjelaskannya."
+black_panther_gt07,black_panther,out_of_character,ya,,"Mempertanyakan T'Challa yang membuka topeng dan penjahat yang tidak memanfaatkannya. Naskah tidak menjelaskan alasannya, tetapi juga tidak ada fakta yang bertentangan."
+black_panther_gt08,black_panther,impossible,ya,,Klaim ini bersandar pada fisika dunia nyata.

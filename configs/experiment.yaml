@@ -11,7 +11,7 @@ paths:
 
 dataset:
   films_csv: films.csv
-  # Daftar klaim beserta jenis plot hole hasil pelabelan peneliti.
+  # Jenis plot hole setiap klaim hasil pelabelan peneliti, tanpa teks klaim.
   claims_csv: claim_labels.csv
   # Daftar item penilaian dan item latihan beserta kodenya (L01, P01, ...), sama dengan kode di formulir anotator.
   items_csv: items.csv
